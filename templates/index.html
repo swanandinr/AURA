@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — Your Personal AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="universe">
+        <div class="scene-shade"></div>
+
+        <aside class="sidebar glass">
+            <a href="#" class="brand">
+                <div class="brand-symbol">A</div>
+                <span class="brand-name">AURA</span>
+                <span class="brand-caption">Your Personal AI</span>
+            </a>
+
+            <div class="sidebar-divider"><span>✦</span></div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="Chat">
+                    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-7h5v7"/></svg>
+                    <span>Chat</span>
+                </button>
+                <button class="nav-item" data-page="Explore">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8zM3.5 20.5l17-17"/></svg>
+                    <span>Explore</span>
+                </button>
+                <button class="nav-item" data-page="Memory">
+                    <svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-5 2.3A3.5 3.5 0 0 0 3 13a3 3 0 0 0 3 5 3 3 0 0 0 6-1V7a3 3 0 0 0-3-3ZM15 4a3 3 0 0 1 5 2.3A3.5 3.5 0 0 1 21 13a3 3 0 0 1-3 5 3 3 0 0 1-6-1V7a3 3 0 0 1 3-3ZM7 8h2m-3 5h3m6-5h2m-1 5h3"/></svg>
+                    <span>Memory</span>
+                </button>
+                <button class="nav-item" data-page="Profile">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2z"/></svg>
+                    <span>Profile</span>
+                </button>
+                <button class="nav-item" data-page="Settings">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.5a8 8 0 0 1-1.7 1l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-1.7-1l-1.5.5-1.5-2.6 1.2-1a7 7 0 0 1 0-2l-1.2-1 1.5-2.6 1.5.5a8 8 0 0 1 1.7-1l.3-1.6h3l.3 1.6a8 8 0 0 1 1.7 1l1.5-.5 1.5 2.6-1.2 1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="core-card">
+                    <div class="core-card-heading">
+                        <span>AURA Core</span>
+                        <span class="tiny-cross">×</span>
+                    </div>
+                    <div class="online-line"><span class="status-dot"></span> Online</div>
+                    <div class="mini-orbit">
+                        <span class="mini-planet"></span>
+                        <span class="mini-ring"></span>
+                    </div>
+                    <p>Always here for you 💜</p>
+                </div>
+
+                <button class="dream-button">
+                    <span>☾</span>
+                    <span>Dream Big...</span>
+                    <span class="dream-sparkle">✦</span>
+                </button>
+            </div>
+        </aside>
+
+        <header class="topbar">
+            <div class="top-online glass">
+                <span class="status-dot"></span>
+                <span>Online</span>
+            </div>
+            <button class="profile-button" aria-label="Profile">
+                <span class="avatar">A</span>
+                <span class="chevron">⌄</span>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-pill glass">
+                <span>✦</span>
+                <span>Welcome to AURA</span>
+            </div>
+
+            <h1>A New Dimension<br>of <span>Intelligence</span></h1>
+
+            <p class="intro">
+                Your ideas. My intelligence.<br>
+                Let's explore together.
+            </p>
+
+            <div class="cosmic-divider"><span>✦</span></div>
+
+            <button class="start-button">
+                <span>Start a Conversation</span>
+                <span class="arrow-circle">→</span>
+            </button>
+        </main>
+
+        <!-- Conversation Area -->
+<section class="chat-panel" id="chatPanel" aria-label="AURA conversation">
+    <div class="chat-messages" id="chatMessages"></div>
+</section>
+
+        <aside class="quick-actions glass">
+            <button class="quick-action" data-action="Think Deeper">
+                <span class="quick-icon">⚛</span>
+                <span>Think Deeper</span>
+            </button>
+            <button class="quick-action" data-action="Create Magic">
+                <span class="quick-icon">✧</span>
+                <span>Create Magic</span>
+            </button>
+            <button class="quick-action" data-action="Explore More">
+                <span class="quick-icon">♧</span>
+                <span>Explore More</span>
+            </button>
+        </aside>
+
+        <form class="command-bar glass" id="commandForm">
+            <button class="command-sparkle" type="button" aria-label="AURA tools">✧</button>
+
+            <input
+                id="commandInput"
+                type="text"
+                placeholder="Ask AURA anything..."
+                autocomplete="off"
+                aria-label="Ask AURA anything"
+            >
+
+            <button class="command-tool" type="button" aria-label="Attach file">⌁</button>
+            <button class="command-tool voice-button" type="button" aria-label="Voice input">
+                <svg viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-12v6m4-9v12"/></svg>
+            </button>
+            <button class="send-button" type="submit" aria-label="Send message">➜</button>
+        </form>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
