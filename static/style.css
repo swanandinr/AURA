@@ -39,10 +39,11 @@ button {
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
-    background: #05020d url("/static/AURA_girl.jpeg") 50% 0% / 95% auto no-repeat;
-    animation: cosmicLife 18s ease-in-out infinite;
-    
+
+    background: #05020d url("/static/AURA_girl.jpeg")
+                center center / cover no-repeat;
 }
+
 
 .scene-shade {
     position: absolute;
@@ -721,22 +722,17 @@ button {
     }
 }
 
+
 @keyframes cosmicLife {
-    0% {
-        background-position: 50% 0%;
-        background-size: 95% auto;
+    from {
+        background-position: 49% 50%;
     }
 
-    50% {
-        background-position: 53% 0%;
-        background-size: 100% auto;
-    }
-
-    100% {
-        background-position: 47% 0%;
-        background-size: 95% auto;
+    to {
+        background-position: 51% 50%;
     }
 }
+
 
 
 /* =====================================
@@ -970,4 +966,12 @@ button {
         font-size: 13px;
         padding: 11px 14px;
     }
+}
+
+/* Galaxy background appears only when conversation starts */
+.universe.chat-mode {
+    background-image: url("/static/aura-galaxy.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
